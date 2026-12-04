@@ -10,6 +10,12 @@
     <h1>Watch Video</h1>
 
 
+    <div>
+        <span>Feedback File:</span>
+        <button>New</button>
+        <button>Open</button>
+        <button>Save</button>
+    </div>
     <iframe 
         id="my-youtube-player" 
         width="560" 
@@ -19,9 +25,8 @@
         frameborder="0" 
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-    </iframe>
-
-    <p>Current Time: <span id="time-display"></span></p>
+    </iframe><br>
+    <input type="text" id="inputBar" name="inputBar" width="560px">
 
     <script>
         // Load the YouTube IFrame Player API asynchronously
@@ -29,9 +34,9 @@
         tag.src = "https://www.youtube.com/iframe_api";
         document.head.appendChild(tag);
 
-        const timeDisplay = document.getElementById('time-display');
         let player;
         let timeUpdater;
+        let currentTime = 0;
 
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('my-youtube-player', {
@@ -42,12 +47,10 @@
         }
 
         function onPlayerStateChange(event) {
-            player.getCurrentTime()
             // YT.PlayerState.PLAYING equals 1
             if (event.data === YT.PlayerState.PLAYING) {
                 timeUpdater = setInterval(() => {
-                    timeDisplay.textContent = player.getCurrentTime();
-                    console.log(player.getCurrentTime());
+                    currentTime = player.getCurrentTime();
                 }, 500); // Checks every 500ms
             } else {
                 // Stop polling when paused, ended, or buffering
