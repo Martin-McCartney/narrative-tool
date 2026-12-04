@@ -11,13 +11,48 @@
 
 
     <iframe 
-    width="560" 
-    height="315" 
-    src="https://www.youtube.com/embed/V88_lZRwP70" 
-    title="YouTube video player" 
-    frameborder="0" 
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        id="my-youtube-player" 
+        width="560" 
+        height="315" 
+        src="https://www.youtube.com/embed/V88_lZRwP70" 
+        title="YouTube video player" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+    </iframe>
+
+    <p>Current Time: <span id="time-display"></span></p>
+
+    <script>
+        // Load the YouTube IFrame Player API asynchronously
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(tag);
+
+        const timeDisplay = document.getElementById('time-display');
+        let player;
+        let timeUpdater;
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('my-youtube-player', {
+                events: {
+                'onStateChange': onPlayerStateChange
+                }
+            });
+        }
+
+        function onPlayerStateChange(event) {
+            // YT.PlayerState.PLAYING equals 1
+            if (event.data === YT.PlayerState.PLAYING) {
+                timeUpdater = setInterval(() => {
+                timeDisplay.textContent = player.getCurrentTime();
+                }, 500); // Checks every 500ms
+            } else {
+                // Stop polling when paused, ended, or buffering
+                clearInterval(timeUpdater);
+            }
+        }
+    </script>
 
 </body>
 </html>
