@@ -42,10 +42,12 @@
         }
 
         function onPlayerStateChange(event) {
+            player.getCurrentTime()
             // YT.PlayerState.PLAYING equals 1
             if (event.data === YT.PlayerState.PLAYING) {
                 timeUpdater = setInterval(() => {
-                timeDisplay.textContent = player.getCurrentTime();
+                    timeDisplay.textContent = player.getCurrentTime();
+                    console.log(player.getCurrentTime());
                 }, 500); // Checks every 500ms
             } else {
                 // Stop polling when paused, ended, or buffering
