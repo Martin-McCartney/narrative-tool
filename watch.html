@@ -16,6 +16,11 @@
         <button>Open</button>
         <button>Save</button>
     </div>
+    <div>
+        <span>Video:</span>
+        <input type="text" id="videoLink" name="videoLink" width="560px">
+        <button>Load</button>
+    </div>
     <iframe 
         id="my-youtube-player" 
         width="560" 
@@ -27,37 +32,39 @@
         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
     </iframe><br>
     <input type="text" id="inputBar" name="inputBar" width="560px">
-
-    <script>
-        // Load the YouTube IFrame Player API asynchronously
-        const tag = document.createElement('script');
-        tag.src = "https://www.youtube.com/iframe_api";
-        document.head.appendChild(tag);
-
-        let player;
-        let timeUpdater;
-        let currentTime = 0;
-
-        function onYouTubeIframeAPIReady() {
-            player = new YT.Player('my-youtube-player', {
-                events: {
-                'onStateChange': onPlayerStateChange
-                }
-            });
-        }
-
-        function onPlayerStateChange(event) {
-            // YT.PlayerState.PLAYING equals 1
-            if (event.data === YT.PlayerState.PLAYING) {
-                timeUpdater = setInterval(() => {
-                    currentTime = player.getCurrentTime();
-                }, 500); // Checks every 500ms
-            } else {
-                // Stop polling when paused, ended, or buffering
-                clearInterval(timeUpdater);
-            }
-        }
-    </script>
-
+    <div></div>
 </body>
+
+<script>
+
+// Load the YouTube IFrame Player API asynchronously
+const tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+
+let player;
+let timeUpdater;
+let currentTime = 0;
+
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('my-youtube-player', {
+        events: {
+        'onStateChange': onPlayerStateChange
+        }
+    });
+}
+
+function onPlayerStateChange(event) {
+    // YT.PlayerState.PLAYING equals 1
+    if (event.data === YT.PlayerState.PLAYING) {
+        timeUpdater = setInterval(() => {
+            currentTime = player.getCurrentTime();
+        }, 500); // Checks every 500ms
+    } else {
+        // Stop polling when paused, ended, or buffering
+        clearInterval(timeUpdater);
+    }
+}
+
+</script>
 </html>
